@@ -1,0 +1,140 @@
+{
+ "probes": [
+  {
+   "name": "write tools are refused",
+   "file": "mcp_probe.py",
+   "cwd": "..",
+   "anchor": "        if not is_read_only(tool) and not a.i_know_this_writes:",
+   "replacement": "        if False:",
+   "test_cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-k",
+    "refused"
+   ]
+  },
+  {
+   "name": "readOnlyHint must be exactly true",
+   "file": "mcp_probe.py",
+   "cwd": "..",
+   "anchor": "    return (tool.get('annotations') or {}).get('readOnlyHint') is True",
+   "replacement": "    return True",
+   "test_cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-k",
+    "refused"
+   ]
+  },
+  {
+   "name": "SSE read line by line, not to EOF",
+   "file": "mcp_probe.py",
+   "cwd": "..",
+   "anchor": "                return self._first_sse_reply(resp, msg['id'])",
+   "replacement": "                return self._first_sse_reply(__import__('io').BytesIO(resp.read()), msg['id'])",
+   "test_cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-k",
+    "without_waiting"
+   ]
+  },
+  {
+   "name": "session id is kept",
+   "file": "mcp_probe.py",
+   "cwd": "..",
+   "anchor": "        if sid:\n            self.session = sid",
+   "replacement": "        if False:\n            self.session = sid",
+   "test_cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-k",
+    "session_id"
+   ]
+  },
+  {
+   "name": "notifications/initialized is sent",
+   "file": "mcp_probe.py",
+   "cwd": "..",
+   "anchor": "        self.t.send({'jsonrpc': '2.0', 'method': 'notifications/initialized'})",
+   "replacement": "        pass",
+   "test_cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-k",
+    "HttpTests"
+   ]
+  },
+  {
+   "name": "every tools/list page is read",
+   "file": "mcp_probe.py",
+   "cwd": "..",
+   "anchor": "            cursor = res.get('nextCursor')",
+   "replacement": "            cursor = None",
+   "test_cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-k",
+    "every_page"
+   ]
+  },
+  {
+   "name": "tool error exits non-zero",
+   "file": "mcp_probe.py",
+   "cwd": "..",
+   "anchor": "        return 1 if (res or {}).get('isError') else 0",
+   "replacement": "        return 0",
+   "test_cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-k",
+    "tool_error"
+   ]
+  },
+  {
+   "name": "dead server is reported with stderr",
+   "file": "mcp_probe.py",
+   "cwd": "..",
+   "anchor": "                raise ProbeError('server exited (code %s): %s' % (self.p.wait(), err or 'no stderr'))",
+   "replacement": "                raise ProbeError('server exited')",
+   "test_cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-k",
+    "dies"
+   ]
+  }
+ ]
+}
