@@ -1,5 +1,7 @@
 # mcp-probe
 
+[![CI](https://github.com/N-Graves/mcp-probe/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/mcp-probe/actions/workflows/ci.yml)
+
 See what an MCP server really returns before writing code against it.
 Python stdlib only. stdio and streamable HTTP.
 
